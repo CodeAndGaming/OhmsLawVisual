@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ohm's Law Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="wrap">
+    <h2 class="sr-only">Ohm's Law Calculator with circuit and water pipe visualizations</h2>
+
+    <!-- Title -->
+    <div class="title-bar">
+      <h1>⚡ Ohm's Law</h1>
+      <p>V = I × R &nbsp;·&nbsp; Enter any two values to solve</p>
+    </div>
+
+    <!-- Input Cards -->
+    <div class="calc-grid">
+
+      <div class="param-card" id="card-v">
+        <div class="param-label">
+          <span class="param-symbol" style="color:#f06070">V</span> Voltage
+        </div>
+        <input class="param-input" id="inp-v" type="number" placeholder="?" step="any" min="0" />
+        <div class="param-unit">Volts (V)</div>
+        <div class="solve-badge">SOLVED</div>
+      </div>
+
+      <div class="param-card" id="card-i">
+        <div class="param-label">
+          <span class="param-symbol" style="color:#4af0a0">I</span> Current
+        </div>
+        <input class="param-input" id="inp-i" type="number" placeholder="?" step="any" min="0" />
+        <div class="param-unit">Amperes (A)</div>
+        <div class="solve-badge">SOLVED</div>
+      </div>
+
+      <div class="param-card" id="card-r">
+        <div class="param-label">
+          <span class="param-symbol" style="color:#f0a04a">R</span> Resistance
+        </div>
+        <input class="param-input" id="inp-r" type="number" placeholder="?" step="any" min="0" />
+        <div class="param-unit">Ohms (Ω)</div>
+        <div class="solve-badge">SOLVED</div>
+      </div>
+
+    </div>
+
+    <!-- Result Display Strip -->
+    <div class="info-strip">
+      <div class="info-tile">
+        <div class="lbl">Voltage</div>
+        <div class="val v-color" id="disp-v">—</div>
+      </div>
+      <div class="info-tile">
+        <div class="lbl">Current</div>
+        <div class="val i-color" id="disp-i">—</div>
+      </div>
+      <div class="info-tile">
+        <div class="lbl">Resistance</div>
+        <div class="val r-color" id="disp-r">—</div>
+      </div>
+    </div>
+
+    <!-- Tab Buttons -->
+    <div class="tabs">
+      <button class="tab-btn on" onclick="setTab('circuit')">⚡ Circuit</button>
+      <button class="tab-btn" onclick="setTab('water')">💧 Water Analogy</button>
+    </div>
+
+    <!-- Canvas Visualization -->
+    <div class="viz-panel">
+      <canvas id="viz" width="620" height="200"></canvas>
+    </div>
+
+    <!-- Reset -->
+    <button class="reset-btn" onclick="resetAll()">↺ Reset all values</button>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

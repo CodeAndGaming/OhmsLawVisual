@@ -1,0 +1,291 @@
+/* ============================================
+   Ohm's Law Calculator - Styles
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:      #0f1117;
+  --card:    #161b27;
+  --card2:   #1e2535;
+  --accent:  #4af0a0;
+  --accent2: #f0a04a;
+  --accent3: #4a9ff0;
+  --text:    #e8edf5;
+  --muted:   #6b7a99;
+  --border:  #2a3450;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  padding: 2rem 1rem;
+  min-height: 100vh;
+}
+
+/* --- Screen-reader only --- */
+.sr-only {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* --- Wrapper --- */
+.wrap {
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+/* --- Title --- */
+.title-bar {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.title-bar h1 {
+  font-family: 'Space Mono', monospace;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -1px;
+}
+
+.title-bar p {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-top: 0.35rem;
+}
+
+/* --- Input Cards Grid --- */
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.875rem;
+}
+
+.param-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  position: relative;
+  transition: border-color 0.2s ease;
+}
+
+.param-card.active {
+  border-color: var(--accent);
+}
+
+.param-card.solving {
+  border-color: var(--accent2);
+  background: #1e2010;
+}
+
+.param-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.param-symbol {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.param-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--border);
+  color: var(--text);
+  font-family: 'Space Mono', monospace;
+  font-size: 1.25rem;
+  padding: 0.25rem 0;
+  outline: none;
+  transition: border-color 0.2s ease;
+  font-weight: 700;
+  -moz-appearance: textfield;
+}
+
+/* Hide number input spinners */
+.param-input::-webkit-outer-spin-button,
+.param-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.param-input:focus {
+  border-color: var(--accent);
+}
+
+.param-input.solved {
+  color: var(--accent2);
+  border-color: var(--accent2);
+}
+
+.param-input::placeholder {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.param-unit {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.35rem;
+  font-family: 'Space Mono', monospace;
+}
+
+/* Solved badge */
+.solve-badge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  font-size: 0.6rem;
+  background: var(--accent2);
+  color: #0f1117;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-family: 'Space Mono', monospace;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.param-card.solving .solve-badge {
+  opacity: 1;
+}
+
+/* --- Result Display Strip --- */
+.info-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 0.875rem;
+}
+
+.info-tile {
+  background: var(--card2);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  text-align: center;
+}
+
+.info-tile .lbl {
+  font-size: 0.65rem;
+  color: var(--muted);
+  font-family: 'Space Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-tile .val {
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'Space Mono', monospace;
+  margin-top: 0.15rem;
+}
+
+/* Value color classes */
+.v-color { color: #f06070; }
+.i-color { color: #4af0a0; }
+.r-color { color: #f0a04a; }
+
+/* --- Tabs --- */
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.875rem;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 0.6rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+  border-color: var(--muted);
+  color: var(--text);
+}
+
+.tab-btn.on {
+  background: var(--card2);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* --- Canvas Visualization Panel --- */
+.viz-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 0.875rem;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* --- Reset Button --- */
+.reset-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+  margin-top: 0.25rem;
+}
+
+.reset-btn:hover {
+  border-color: var(--muted);
+  color: var(--text);
+}
+
+/* --- Responsive --- */
+@media (max-width: 480px) {
+  .calc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .title-bar h1 {
+    font-size: 1.4rem;
+  }
+}
